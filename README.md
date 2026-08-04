@@ -1,37 +1,50 @@
 # goal-creator
 
-A Codex skill that turns a user's request into one concise, copyable goal.
+Generate one complete, copyable Codex `/goal` contract from a user's request.
 
-## Use
+The skill returns the goal text only. It never sets the goal, executes it, saves it, or maintains it.
 
-Ask Codex:
+## Output
+
+The generated block keeps the official `/goal <objective>` entry point and includes the contract Codex needs for long-running work:
+
+- objective and read-first context;
+- scope and hard boundaries;
+- ordered checkpoints;
+- verification evidence;
+- stop and pause conditions;
+- compact progress reporting.
+
+The complete text after `/goal ` stays at or below 4,000 characters. The headings below are human-readable content inside one objective, not extra native commands.
 
 ```text
-Generate one Codex goal for this task: <task>
+/goal Complete the migration and continue until the stop condition below is verified.
+
+Read first:
+- migration plan and current migration tests
+
+Scope:
+- Allowed: migration code and its tests
+- Do not change: public API behavior or rollback support
+
+Checkpoints:
+1. Inspect the current path and plan.
+2. Implement the migration.
+3. Run the migration tests.
+
+Verification:
+- `pytest tests/test_migration.py`
+
+Stop when:
+- the migration tests pass and rollback support remains intact
+
+Pause when:
+- the plan requires a public API change or an external decision
+
+Progress:
+- Report the current checkpoint, evidence, remaining work, and blocker.
 ```
 
-The skill returns:
+Use: `Generate one complete Codex goal for this task: <task>`
 
-```text
-/goal <concrete outcome>
-
-Success:
-- <observable result, when needed>
-
-Boundaries:
-- <explicit hard limit, when needed>
-
-Pause:
-- <blocker requiring user input, when needed>
-```
-
-Empty sections are omitted.
-
-## Boundaries
-
-- Generates goal text only.
-- Does not execute, save, review, lint, install, or maintain goals.
-- Preserves the user's explicit outcome, constraints, and material safety boundaries.
-- Does not invent agents, models, providers, paths, commands, or implementation details.
-
-中文：只生成可复制的 Codex goal，不保存、不维护、不自动执行。
+Official references: [Follow a goal](https://developers.openai.com/codex/use-cases/follow-goals) and [Codex developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli).
